@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <form>
+    <input type="button" value="Oui!" onclick="ajouterTexte(this.value)">
+    <input type="button" value="NON!" onclick="ajouterTexte(this.value)">
+    <input type="button" value="JE PEUX!" onclick="ajouterTexte(this.value)">
+  </form>
+
+  <p id="resultat">Première ligne du paragraphe. </p>
+
+  <script>
+    function ajouterTexte(texte) {
+      let p = document.getElementById("resultat");
+      p.textContent += texte + " ";
+    }
+  </script>
+</body>
+</html>

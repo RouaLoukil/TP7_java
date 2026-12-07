@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function modifierItem(element) {
+            let nouvelleValeur = prompt("Donner la nouvelle valeur :", element.textContent);
+            if (nouvelleValeur != null && nouvelleValeur != "") {
+                element.textContent = nouvelleValeur;
+            }
+        }
+
+        function activerModification() {
+            let liste = document.getElementById("maListe");
+            let items = liste.getElementsByTagName("li");
+
+            for (let i = 0; i < items.length; i++) {
+                items[i].onclick = function() {
+                    modifierItem(this);
+                };
+            }
+        }
+    </script>
+</head>
+<body>
+    <ul id="maListe">
+        <li>Élément 1</li>
+        <li>Élément 2</li>
+        <li>Élément 3</li>
+    </ul>
+
+    <script>activerModification();</script>
+</body>
+</html>

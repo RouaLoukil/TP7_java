@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function creerstructure() {
+            let mainDiv = document.createElement('div');
+            mainDiv.id = 'divTP';
+
+            let language = [
+                document.createTextNode('JavaScript'),
+                document.createTextNode('JScript'),
+                document.createTextNode('ActionScript'),
+                document.createTextNode('EX4')
+            ];
+
+            let paragraph = document.createElement('p');
+            let paragraphText = document.createTextNode('Langages basés sur ECMAScript :');
+            paragraph.appendChild(paragraphText);
+
+            let uList = document.createElement('ul');
+
+            for (let i = 0, c = language.length; i < c; i++) {
+                let uItem = document.createElement('li');
+                uItem.appendChild(language[i]);
+                uList.appendChild(uItem);
+            }
+
+            mainDiv.appendChild(paragraph);
+            mainDiv.appendChild(uList);
+            document.body.appendChild(mainDiv);
+        }
+    </script>
+</head>
+<body>
+    <script>creerstructure();</script>
+</body>
+</html>

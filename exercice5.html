@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function creerTableau() {
+            let zoneResultat = document.getElementById('resultat');
+            let ligne = parseInt(document.getElementById('lignes').value);
+            let colonne = parseInt(document.getElementById('colonnes').value);
+
+            let tableau = document.createElement('table');
+            tableau.setAttribute('border', '2');
+
+            for (let i = 0; i < ligne; i++) {
+                let row = document.createElement('tr');
+
+                for (let j = 0; j < colonne; j++) {
+                    let col = document.createElement('td');
+                    let cellText = document.createTextNode('Cellule en ligne ' + i + ', colonne ' + j);
+                    col.appendChild(cellText);
+                    row.appendChild(col);
+                }
+
+                tableau.appendChild(row);
+            }
+
+            zoneResultat.replaceChildren(tableau);
+        }
+    </script>
+</head>
+<body id="b">
+    <label>nombre de lignes:</label>
+    <input type="number" id="lignes">
+    <label>nombre de colonnes:</label>
+    <input type="number" id="colonnes">
+    <button onclick="creerTableau();">Créer le tableau</button>
+    <div id="resultat"></div>
+</body>
+</html>
